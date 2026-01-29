@@ -1,0 +1,269 @@
+/* base.css */
+:root {
+  --header-height: 8.0rem;
+  --color-dark: #1F1F1F;
+  --color-gold: #C5A059;
+  --color-gold-hover: #b08d4a;
+  --color-text-main: #333333;
+  --color-text-light: #F5F5F5;
+  --color-bg-light: #F9F9F9;
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Montserrat', sans-serif;
+}
+
+/* ✅ Sellado del “fondo” global: evita blanco bajo footer en iOS (overscroll) */
+html {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+  box-sizing: border-box;
+  background: #000;
+  height: 100%;
+}
+
+*, *:before, *:after { box-sizing: inherit; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* =========================================
+   BASE
+   ========================================= */
+body {
+  font-family: var(--font-body);
+  font-size: 1.6rem;
+  color: var(--color-text-main);
+  background: var(--color-bg-light);
+  line-height: 1.6;
+  margin: 0;
+  padding-top: var(--header-height);
+
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: clip;
+
+  opacity: 0;
+  animation: pageLoadFade 0.45s cubic-bezier(.2,.8,.2,1) forwards;
+}
+
+/* Fallback si no existe overflow-x: clip */
+@supports not (overflow-x: clip) {
+  body { overflow-x: hidden; }
+}
+
+@keyframes pageLoadFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body { animation: none; opacity: 1; }
+}
+
+h1, h2, h3, h4 { font-family: var(--font-heading); margin: 0; font-weight: 700; }
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; padding: 0; margin: 0; }
+img { max-width: 100%; display: block; }
+p { margin: 0 0 1.5rem 0; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+/* Focus accesible */
+:where(a, button, .nav-toggle, .btn, .btn-whatsapp-float):focus { outline: none; }
+:where(a, button, .nav-toggle, .btn, .btn-whatsapp-float):focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.btn {
+  padding: 1.2rem 2.5rem;
+  border-radius: 2px;
+  font-weight: 600;
+  transition: all 0.3s;
+  display: inline-block;
+  cursor: pointer;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+}
+
+.btn-primary { border: 1px solid var(--color-dark); color: var(--color-text-main); background: transparent; }
+.btn-primary:hover { background-color: var(--color-dark); color: #fff; }
+
+.btn-gold { background-color: var(--color-gold); color: #fff; border: 1px solid var(--color-gold); }
+.btn-gold:hover { background-color: var(--color-gold-hover); transform: translateY(-2px); border-color: var(--color-gold-hover); }
+
+.full-width { width: 100%; }
+
+/* =========================================
+   HEADER
+   ========================================= */
+.site-header {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  z-index: 1000;
+  height: var(--header-height);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease-in-out;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+}
+.site-header.header--hidden { transform: translateY(-100%); }
+
+/* =========================================
+   BOTÓN WHATSAPP (FIX iOS position:fixed)
+   ========================================= */
+.btn-whatsapp-float{
+  position: fixed !important;
+  right: 3rem !important;
+  bottom: 3rem !important;
+  left: auto !important;
+  top: auto !important;
+
+  background-color: #25D366;
+  color: #FFFFFF;
+  width: 6rem;
+  height: 6rem;
+  border-radius: 50%;
+
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+  z-index: 99999;
+
+  /* ✅ NO transform permanente (puede romper fixed en iOS) */
+  transform: none !important;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-whatsapp-float:hover {
+    background-color: #1FAF54;
+    transform: translate3d(0, -5px, 0) scale(1.06) !important;
+  }
+}
+
+.btn-whatsapp-float img { display: block; }
+
+@media (max-width: 768px) {
+  .btn-whatsapp-float {
+    right: 2rem !important;
+    bottom: 2rem !important;
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+/* =========================================
+   SCROLL REVEAL
+   ========================================= */
+.reveal-section {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.70s cubic-bezier(.2,.8,.2,1),
+    transform 0.70s cubic-bezier(.2,.8,.2,1);
+  will-change: opacity, transform;
+  contain: paint;
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-section,
+  .reveal-section.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* =========================================
+   MODAL
+   ========================================= */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 100000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+}
+
+.modal-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 4rem;
+  border-radius: 4px;
+  max-width: 40rem;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  transform: translateY(18px);
+  transition: transform 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border-top: 3px solid var(--color-gold);
+}
+
+.modal-overlay.is-open .modal-content { transform: translateY(0); }
+
+.modal-icon-wrapper {
+  width: 6rem;
+  height: 6rem;
+  background: #F9F9F9;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+}
+
+.modal-content h3 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  color: var(--color-dark);
+  margin-bottom: 1rem;
+}
+
+.modal-content p {
+  font-size: 1.6rem;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.modal-note {
+  font-size: 1.4rem !important;
+  background: #F9F9F9;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+}
+
+/* =========================================
+   FOOTER (con safe-area)
+   ========================================= */
+.site-footer {
+  background: #000;
+  color: #555;
+  text-align: center;
+  padding: calc(3rem + env(safe-area-inset-bottom)) 0 3rem 0;
+  font-size: 1.2rem;
+}

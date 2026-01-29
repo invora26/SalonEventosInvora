@@ -1,0 +1,702 @@
+/* home.css (OPTIMIZADO / CORREGIDO) */
+
+/* =========================================================
+   FIX 1: QUITAR “BLANCO” AL FINAL (MÓVIL)
+   - En iOS/Android, al "rebasar" el final, se ve el fondo de html/body.
+   - Forzamos el fondo al mismo color del sitio y evitamos overscroll
+     (donde el navegador lo soporte).
+   ========================================================= */
+html,
+body{
+  background-color: var(--color-dark);
+  /* Evita “rebote” mostrando fondo blanco en navegadores que lo soportan */
+  overscroll-behavior-y: none;
+}
+
+/* =========================================
+   HEADER INTERNO & MENÚ MÓVIL
+   ========================================= */
+.header-content{
+  display:flex;justify-content:space-between;align-items:center;width:100%;
+}
+.logo{
+  font-family:var(--font-heading);
+  font-size:2.4rem;
+  font-weight:700;
+  color:var(--color-dark);
+  letter-spacing:1px;
+}
+.logo .dot{color:var(--color-gold);}
+
+.main-nav{display:flex;align-items:center;gap:3rem;}
+.main-nav a{
+  font-size:1.3rem;
+  text-transform:uppercase;
+  font-weight:600;
+  letter-spacing:.5px;
+  transition:color .3s;
+}
+.main-nav a:hover{color:var(--color-gold);}
+
+.nav-toggle{
+  display:none;
+  background:none;
+  border:none;
+  font-size:2.4rem;
+  color:var(--color-dark);
+  cursor:pointer;
+  padding:10px;
+}
+
+/* Menú móvil */
+@media (max-width:900px){
+  .nav-toggle{display:block;z-index:1002;}
+
+  .main-nav{
+    position:fixed;
+    top:var(--header-height);
+    left:0;
+    width:100%;
+    background:#fff;
+    padding:3rem 2rem;
+    flex-direction:column;
+    align-items:center;
+    gap:2.5rem;
+    box-shadow:0 10px 20px rgba(0,0,0,.05);
+    border-top:1px solid #f0f0f0;
+    transform:translateY(-150%);
+    opacity:0;
+    visibility:hidden;
+    transition:transform .35s ease, opacity .35s ease, visibility .35s ease;
+    z-index:999;
+  }
+
+  .main-nav.show-menu{
+    transform:translateY(0);
+    opacity:1;
+    visibility:visible;
+  }
+}
+
+/* =========================================
+   HERO SECTION
+   ========================================= */
+.hero-section{
+  position:relative;
+  height:85vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  background-color:#0b0b0b;
+  background-image:url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=1920&auto=format&fit=crop');
+  background-size:cover;
+  background-position:center;
+  color:#fff;
+}
+.hero-overlay{position:absolute;inset:0;background:rgba(0,0,0,.65);}
+.hero-content{position:relative;z-index:2;}
+.hero-content h1{font-size:4.8rem;line-height:1.2;margin-bottom:2rem;}
+.hero-content p{font-size:1.8rem;margin-bottom:4rem;font-weight:300;}
+
+/* =========================================
+   FEATURES SECTION
+   ========================================= */
+.features-section{
+  padding:10rem 0;
+  background-color:#fff;
+  content-visibility:auto;
+  contain-intrinsic-size:900px;
+}
+.section-title{text-align:center;margin-bottom:6rem;}
+.section-title h2{font-size:3.8rem;color:var(--color-dark);margin-bottom:1rem;}
+.subtitle{color:#888;font-size:1.6rem;font-weight:300;}
+.divider{width:60px;height:3px;background:var(--color-gold);margin:2rem auto;}
+
+.features-nav-container{
+  display:flex;
+  justify-content:center;
+  gap:1.5rem;
+  margin-bottom:6rem;
+  width:100%;
+  flex-wrap:wrap;
+}
+
+.nav-card{
+  flex:1;
+  min-width:220px;
+  background:#fff;
+  border:1px solid #eee;
+  padding:0;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease, background-color .25s ease;
+  border-radius:4px;
+  box-shadow:0 5px 15px rgba(0,0,0,.03);
+  display:flex;
+  flex-direction:column;
+}
+
+.card-header{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:1.5rem;
+  padding:2.5rem 1.5rem;
+  width:100%;
+}
+
+.nav-card .icon-wrapper{font-size:2.2rem;color:#ccc;transition:color .25s;}
+.nav-card .text-wrapper{display:flex;flex-direction:column;text-align:left;}
+
+.nav-card h3{
+  font-family:var(--font-heading);
+  font-size:1.5rem;
+  color:#555;
+  margin:0;
+  transition:color .25s;
+  font-weight:700;
+}
+.nav-card span{
+  font-size:1rem;
+  color:#999;
+  margin-top:.3rem;
+  white-space:nowrap;
+}
+
+.mobile-indicator{
+  display:none;
+  margin-left:auto;
+  color:#ccc;
+  transition:transform .25s, color .25s;
+}
+
+.mobile-feature-content{display:none;}
+
+.nav-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 12px 25px rgba(0,0,0,.08);
+  border-color:var(--color-gold);
+}
+.nav-card:hover .icon-wrapper{color:var(--color-gold);}
+
+.nav-card.active{
+  background-color:var(--color-dark);
+  border-color:var(--color-dark);
+  transform:translateY(-4px);
+  box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+.nav-card.active .icon-wrapper{color:var(--color-gold);}
+.nav-card.active h3{color:#fff;}
+.nav-card.active span{color:#ccc;}
+.nav-card.active .mobile-indicator{color:var(--color-gold);transform:rotate(180deg);}
+
+/* Desktop display */
+.feature-content-display{
+  display:flex;
+  background:#fff;
+  box-shadow:0 20px 60px rgba(0,0,0,.08);
+  border-radius:4px;
+  overflow:hidden;
+  max-width:1100px;
+  margin:0 auto;
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .28s ease, transform .28s ease;
+}
+.feature-content-display.fade-in{opacity:1;transform:translateY(0);}
+
+.display-image{
+  flex:1.2;
+  min-height:480px;
+  position:relative;
+  overflow:hidden;
+  background:#f2f2f2;
+}
+.display-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform 1.2s ease;
+  backface-visibility:hidden;
+}
+.feature-content-display:hover .display-image img{transform:scale(1.04);}
+
+.display-info{
+  flex:1;
+  padding:6rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.label-gold{
+  text-transform:uppercase;
+  color:var(--color-gold);
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:1rem;
+}
+
+.display-info h3{
+  font-family:var(--font-heading);
+  font-size:3.5rem;
+  color:var(--color-dark);
+  margin-bottom:2rem;
+  line-height:1.1;
+}
+
+.line-separator{
+  width:60px;
+  height:3px;
+  background:var(--color-gold);
+  margin-bottom:2.5rem;
+}
+
+.display-info p{
+  font-size:1.6rem;
+  color:#555;
+  line-height:1.8;
+  margin-bottom:3.5rem;
+}
+
+.btn-link{
+  font-size:1.2rem;
+  color:var(--color-dark);
+  text-transform:uppercase;
+  font-weight:700;
+  letter-spacing:1px;
+  border-bottom:1px solid #ccc;
+  padding-bottom:5px;
+  display:inline-block;
+  width:fit-content;
+  transition:color .25s, border-color .25s;
+}
+.btn-link:hover{color:var(--color-gold);border-color:var(--color-gold);}
+.btn-link i{margin-left:10px;}
+
+/* Mobile features */
+@media (max-width:900px){
+  .feature-content-display.desktop-only{display:none!important;}
+  .features-nav-container{flex-direction:column;gap:1rem;}
+
+  .nav-card,
+  .nav-card.active,
+  .nav-card:hover{transform:none!important;}
+
+  .card-header{justify-content:flex-start;}
+  .mobile-indicator{display:block;}
+
+  .mobile-feature-content{
+    display:block;
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+    background:#fafafa;
+    border-top:1px solid #eee;
+    transition:max-height .35s ease, opacity .25s ease, padding .25s ease;
+    padding:0 2rem;
+  }
+
+  .nav-card.active .mobile-feature-content{
+    max-height:900px;
+    opacity:1;
+    padding:2rem;
+  }
+
+  .mobile-feature-content img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    margin-bottom:1.5rem;
+    border-radius:4px;
+    background:#e9e9e9;
+  }
+
+  .mobile-feature-content h4{
+    font-family:var(--font-heading);
+    font-size:1.8rem;
+    margin-bottom:1rem;
+    color:var(--color-dark);
+  }
+
+  .mobile-feature-content p{
+    font-size:1.4rem;
+    color:#666;
+    margin-bottom:1.5rem;
+    line-height:1.6;
+  }
+}
+
+/* =========================================
+   GALERÍA MASONRY
+   ========================================= */
+.gallery-section{
+  padding:8rem 0;
+  background-color:#111;
+  content-visibility:auto;
+  contain-intrinsic-size:900px;
+}
+.section-title.light h2{color:#fff;}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4, 1fr);
+  grid-auto-rows:250px;
+  gap:1.5rem;
+}
+
+.gallery-item{
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  border-radius:2px;
+  background:#000;
+}
+
+.gallery-item img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .35s ease-out;
+  opacity:.95;
+  backface-visibility:hidden;
+}
+
+.gallery-item .overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.35);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  opacity:0;
+  transition:opacity .25s ease;
+}
+
+.gallery-item .overlay i{
+  color:#fff;
+  font-size:2.5rem;
+  transform:scale(.9);
+  transition:transform .25s ease;
+}
+
+.gallery-item:hover img{transform:scale(1.06);}
+.gallery-item:hover .overlay{opacity:1;}
+.gallery-item:hover .overlay i{transform:scale(1);}
+
+.item-large{grid-column:span 2;grid-row:span 2;}
+.item-wide{grid-column:span 2;}
+.item-tall{grid-row:span 2;}
+
+@media (max-width:768px){
+  .gallery-grid{
+    grid-template-columns:1fr;
+    grid-auto-rows:auto;
+    gap:1.2rem;
+  }
+  .gallery-item{aspect-ratio:16 / 10;}
+  .item-large, .item-wide, .item-tall{grid-column:auto;grid-row:auto;}
+  .gallery-item img{transition:none;opacity:1;}
+}
+
+/* =========================================
+   LIGHTBOX
+   ========================================= */
+.lightbox-modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:999999;
+  background-color:rgba(0,0,0,.95);
+  place-items:center;
+  padding:2rem;
+}
+.lightbox-modal.active{display:grid!important;}
+
+.lightbox-content{
+  width:auto;
+  height:auto;
+  max-width:min(92vw, 1100px);
+  max-height:82vh;
+  object-fit:contain;
+  box-shadow:0 0 30px rgba(0,0,0,.5);
+  animation:zoomIn .25s ease-out;
+}
+
+@media (max-width:768px){
+  .lightbox-content{max-width:92vw;max-height:75vh;}
+}
+
+.close-lightbox{
+  position:fixed;
+  top:22px;
+  right:22px;
+  color:#fff;
+  font-size:4rem;
+  font-weight:300;
+  cursor:pointer;
+  z-index:1000000;
+  line-height:1;
+}
+.close-lightbox:hover{color:var(--color-gold);}
+
+@keyframes zoomIn{
+  from{transform:scale(.96);opacity:0;}
+  to{transform:scale(1);opacity:1;}
+}
+
+/* =========================================
+   SERVICIOS & CONTACTO
+   ========================================= */
+.services-section{padding:8rem 0;background:#fdfdfd;}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(320px, 1fr));
+  gap:3rem;
+}
+
+.service-card{
+  background:#fff;
+  box-shadow:0 5px 20px rgba(0,0,0,.05);
+  padding:5rem 3rem;
+  text-align:center;
+  border-bottom:3px solid transparent;
+  transition:transform .3s, border-bottom-color .3s;
+}
+.service-card:hover{transform:translateY(-5px);border-bottom-color:var(--color-gold);}
+.service-card h3{font-size:2.6rem;margin-bottom:1.5rem;color:var(--color-dark);}
+.service-card p{font-size:1.6rem;color:#666;}
+
+.contact-section{
+  padding: 8rem 0 25rem;
+  background-color: var(--color-dark);
+  color: #fff;
+  overflow:visible!important;
+  /* FIX 2: aseguramos stacking por encima del footer */
+  position: relative;
+  z-index: 2;
+}
+
+.contact-wrapper{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6rem;
+  align-items:center;
+}
+
+.contact-info h2{
+  font-size:3.5rem;
+  margin-bottom:2rem;
+  color:var(--color-gold);
+}
+
+.contact-info ul li{
+  margin-bottom:2rem;
+  display:flex;
+  align-items:center;
+  font-size:1.8rem;
+  color:#ddd;
+}
+
+.contact-info i{
+  color:var(--color-gold);
+  margin-right:1.5rem;
+  width:25px;
+}
+
+.elegant-form .form-group{margin-bottom:3rem;position:relative;}
+
+.elegant-form label{
+  display:block;
+  margin-bottom:.8rem;
+  font-size:1.3rem;
+  color:#aaa;
+}
+
+.elegant-form input{
+  width:100%;
+  padding:1.5rem;
+  background:rgba(255,255,255,.05);
+  border:none;
+  border-bottom:1px solid #444;
+  color:#fff;
+  font-family:var(--font-body);
+  transition:border-bottom-color .3s, background .3s;
+}
+
+.elegant-form input:focus{
+  outline:none;
+  border-bottom-color:var(--color-gold);
+  background:rgba(255,255,255,.1);
+}
+
+.custom-date-wrapper{position:relative;}
+
+.date-selector-trigger{
+  background:rgba(255,255,255,.05);
+  border-bottom:1px solid #555;
+  padding:1.5rem;
+  color:#fff;
+  cursor:pointer;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.date-selector-trigger:hover{border-bottom-color:var(--color-gold);}
+
+/* CALENDARIO (POPUP) - DEFAULT DESKTOP */
+.calendar-popup{
+  position:absolute;
+  top:calc(100% + 12px);
+  left:0;
+  width:340px;
+  background:#252525;
+  border:1px solid var(--color-gold);
+  padding:1.5rem;
+  /* FIX 2: subimos z-index para que siempre quede arriba del footer */
+  z-index: 99999;
+  display:none;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+  border-radius:4px;
+}
+.calendar-popup.active{display:block;animation:fadeIn .2s;}
+
+.calendar-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  color:var(--color-gold);
+  font-family:var(--font-heading);
+  font-size:1.4rem;
+  margin-bottom:1.5rem;
+  gap:1rem;
+}
+
+.calendar-header button{
+  background:transparent;
+  border:1px solid #555;
+  color:#fff;
+  width:30px;
+  height:30px;
+  border-radius:50%;
+  cursor:pointer;
+  transition:border-color .3s, color .3s, opacity .2s;
+}
+.calendar-header button:hover{border-color:var(--color-gold);color:var(--color-gold);}
+
+.month-year-controls{display:flex;align-items:center;gap:1rem;}
+
+#yearSelect{
+  background:#1f1f1f;
+  color:#fff;
+  border:1px solid #444;
+  padding:.6rem .8rem;
+  border-radius:6px;
+  font-size:1.2rem;
+  outline:none;
+  cursor:pointer;
+}
+#yearSelect:focus{border-color:var(--color-gold);}
+
+.calendar-days-header{
+  display:grid;
+  grid-template-columns:repeat(7, 1fr);
+  text-align:center;
+  color:#888;
+  font-size:.9rem;
+  margin-bottom:.5rem;
+}
+
+.calendar-grid{display:grid;grid-template-columns:repeat(7, 1fr);gap:5px;}
+
+.calendar-day{
+  height:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:.9rem;
+  color:#ddd;
+  border-radius:4px;
+  cursor:pointer;
+  transition:background-color .2s, color .2s;
+}
+.calendar-day:hover:not(.empty):not(.disabled){background-color:#444;color:#fff;}
+.calendar-day.selected{background-color:var(--color-gold);color:#000;font-weight:700;}
+.calendar-day.empty{pointer-events:none;}
+
+.calendar-day.disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
+/* ✅ CALENDARIO EN MÓVIL (CENTRADO RELATIVO AL INPUT) */
+@media (max-width:768px){
+  .contact-wrapper{grid-template-columns:1fr;}
+  .hero-content h1{font-size:3.2rem;}
+
+  .calendar-popup{
+    left:50%;
+    transform:translate(-50%, 0);
+    width:320px;
+    max-width:90vw;
+  }
+}
+
+/* Animación usada por el calendario */
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(6px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Ajuste de animación para móvil para respetar translateX(-50%) */
+@media (max-width:768px){
+  @keyframes fadeIn{
+    from{opacity:0;transform:translate(-50%, 6px);}
+    to{opacity:1;transform:translate(-50%, 0);}
+  }
+}
+
+/* =========================================
+   VALIDACIONES FORMULARIO PERSONALIZADAS
+   ========================================= */
+.elegant-form input.input-error,
+.date-selector-trigger.input-error{
+  border-bottom-color:#c74a4a !important;
+  background:rgba(199, 74, 74, 0.05);
+}
+
+.form-error-msg{
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:0.5rem;
+  color:#c74a4a;
+  font-size:1.2rem;
+  font-weight:500;
+  margin-top:0.5rem;
+  opacity:0;
+  transform:translateY(-5px);
+  animation:fadeInError 0.3s forwards;
+  pointer-events:none;
+}
+
+.form-error-msg i{font-size:1.1rem;}
+
+@keyframes fadeInError{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* =========================================================
+   FIX 2 (extra): evitar que el footer se "monte" sobre cosas
+   (solo stacking, no cambia tamaño)
+   ========================================================= */
+.site-footer{
+  position: relative;
+  z-index: 1;
+}

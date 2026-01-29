@@ -1,0 +1,96 @@
+/* =========================================
+   ESTILOS PREMIUM PARA PÁGINAS DE ESTADO
+   (Sin Header - Diseño Limpio)
+   ========================================= */
+
+.status-section {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  background-color: var(--color-bg-light);
+}
+
+.status-content {
+  background: #fff;
+  max-width: 550px;
+  width: 100%;
+  padding: 7rem 5rem;
+  text-align: center;
+  border-radius: 4px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+  border-top: 3px solid var(--color-gold);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+/* --- ICONOS --- */
+.status-icon {
+  font-size: 7rem;
+  margin-bottom: 3.5rem;
+  display: inline-block;
+  opacity: 0;
+  animation: iconPopIn 0.6s ease-out 0.3s forwards;
+}
+
+.status-icon.success { color: var(--color-gold); }
+.status-icon.error   { color: #c74a4a; }
+.status-icon.neutral { color: #a0a0a0; }
+
+/* --- TIPOGRAFÍA --- */
+.status-title {
+  font-family: var(--font-heading);
+  font-size: 4rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin: 0 0 2.5rem 0;
+  line-height: 1.15;
+}
+
+.status-text {
+  font-family: var(--font-body);
+  font-size: 1.7rem;
+  color: #666;
+  line-height: 1.8;
+  margin: 0 auto 5rem auto;
+  max-width: 450px;
+}
+
+/* --- BOTONES (mismo tamaño, centrados) --- */
+.btn-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.status-content .btn {
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* --- ANIMACIONES --- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes iconPopIn {
+  0%   { opacity: 0; transform: scale(0.5); }
+  70%  { transform: scale(1.1); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+  .status-content { padding: 5rem 3rem; }
+  .status-title { font-size: 3.2rem; }
+  .status-icon { font-size: 6rem; margin-bottom: 2.5rem; }
+  .status-text { font-size: 1.5rem; }
+  .status-content .btn { max-width: 100%; }
+}

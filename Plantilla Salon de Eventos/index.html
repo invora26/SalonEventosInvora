@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Salón de Eventos | Plantilla Invora</title>
+
+    <link rel="preload" as="image" href="assets/img/Capacidad.webp" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/Galeria1.webp">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/home.css">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a href="#" class="logo">INVORA<span class="dot">.</span></a>
+
+            <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="main-nav" id="nav-menu">
+                <a href="#inicio" class="nav-link">Inicio</a>
+                <a href="#galeria" class="nav-link">Galería</a>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#contacto" class="btn btn-primary nav-cta">Reservar</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 class="fade-in-up">Donde la elegancia <br>encuentra su lugar</h1>
+            <p class="fade-in-up delay-1">Experiencias inolvidables en un entorno de lujo y sofisticación.</p>
+            <div class="hero-btns fade-in-up delay-2">
+                <a href="#contacto" class="btn btn-gold">Cotizar mi Evento</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section reveal-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Experiencia Premium</h2>
+                <p class="subtitle">Descubre por qué somos el escenario perfecto</p>
+                <div class="divider"></div>
+            </div>
+
+            <div class="features-nav-container">
+
+                <div class="nav-card active" onclick="selectFeature('capacidad', this)">
+                    <div class="card-header">
+                        <div class="icon-wrapper"><i class="fa-solid fa-users"></i></div>
+                        <div class="text-wrapper">
+                            <h3>Capacidad</h3>
+                            <span>50 - 500 Pax</span>
+                        </div>
+                        <div class="mobile-indicator"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="mobile-feature-content"></div>
+                </div>
+
+                <div class="nav-card" onclick="selectFeature('banquete', this)">
+                    <div class="card-header">
+                        <div class="icon-wrapper"><i class="fa-solid fa-champagne-glasses"></i></div>
+                        <div class="text-wrapper">
+                            <h3>Banquete</h3>
+                            <span>Cocina Gourmet</span>
+                        </div>
+                        <div class="mobile-indicator"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="mobile-feature-content"></div>
+                </div>
+
+                <div class="nav-card" onclick="selectFeature('valet', this)">
+                    <div class="card-header">
+                        <div class="icon-wrapper"><i class="fa-solid fa-car"></i></div>
+                        <div class="text-wrapper">
+                            <h3>Valet Parking</h3>
+                            <span>Estacionamiento</span>
+                        </div>
+                        <div class="mobile-indicator"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="mobile-feature-content"></div>
+                </div>
+
+                <div class="nav-card" onclick="selectFeature('planner', this)">
+                    <div class="card-header">
+                        <div class="icon-wrapper"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <div class="text-wrapper">
+                            <h3>Wedding Planner</h3>
+                            <span>Coordinación</span>
+                        </div>
+                        <div class="mobile-indicator"><i class="fa-solid fa-chevron-down"></i></div>
+                    </div>
+                    <div class="mobile-feature-content"></div>
+                </div>
+            </div>
+
+            <div class="feature-content-display desktop-only" id="displayArea">
+                <div class="display-image">
+                    <img
+                        id="featureImg"
+                        src="assets/img/Capacidad.webp"
+                        alt="Capacidad"
+                        width="1400"
+                        height="900"
+                        decoding="async"
+                        fetchpriority="high"
+                    >
+                </div>
+                <div class="display-info">
+                    <span class="label-gold">Detalle del Servicio</span>
+                    <h3 id="featureTitle">Gran Capacidad</h3>
+                    <div class="line-separator"></div>
+                    <p id="featureDesc">Espacios inteligentes diseñados para adaptarse a tu visión. Desde recepciones íntimas de 50 personas hasta galas magníficas de 500 invitados.</p>
+                    <a href="#contacto" class="btn-link">Consultar disponibilidad <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="galeria" class="gallery-section reveal-section">
+        <div class="container">
+            <div class="section-title light">
+                <h2>Nuestra Galería</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item item-large">
+                    <img src="assets/img/Galeria1.webp" alt="Img 1" loading="lazy" decoding="async" width="1600" height="1067">
+                    <div class="overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item item-tall">
+                    <img src="assets/img/Galeria2.webp" alt="Img 2" loading="lazy" decoding="async" width="1200" height="1600">
+                    <div class="overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/img/Galeria3.webp" alt="Img 3" loading="lazy" decoding="async" width="1600" height="1067">
+                    <div class="overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/img/Galeria4.webp" alt="Img 4" loading="lazy" decoding="async" width="1600" height="1067">
+                    <div class="overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item item-wide">
+                    <img src="assets/img/Galeria5.webp" alt="Img 5" loading="lazy" decoding="async" width="1600" height="1067">
+                    <div class="overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+                <div class="gallery-item item-wide">
+                    <img src="assets/img/Galeria6.webp" alt="Img 6" loading="lazy" decoding="async" width="1600" height="1067">
+                    <div class="overlay"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services-section reveal-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tipos de Eventos</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="card-content">
+                        <h3>Bodas</h3>
+                        <p>Ceremonias civiles y religiosas con montaje de lujo.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div class="card-content">
+                        <h3>Sociales</h3>
+                        <p>XV Años y aniversarios diseñados a medida.</p>
+                    </div>
+                </article>
+                <article class="service-card">
+                    <div class="card-content">
+                        <h3>Corporativos</h3>
+                        <p>Infraestructura tecnológica para tus congresos.</p>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="contact-section reveal-section">
+        <div class="container contact-wrapper">
+            <div class="contact-info">
+                <h2>Reserva tu Fecha</h2>
+                <p>Tu evento comienza aquí. Completa el formulario para verificar disponibilidad.</p>
+                <ul>
+                    <li><i class="fa-solid fa-location-dot"></i> Calle Reforma #222, Zona Centro</li>
+                    <li><i class="fa-brands fa-whatsapp"></i> +52 (555) 123 4567</li>
+                    <li><i class="fa-regular fa-envelope"></i> contacto@invora.com</li>
+                </ul>
+            </div>
+            <div class="contact-form-container">
+                <form id="leadForm" class="elegant-form" novalidate>
+
+                    <input type="hidden" name="subject" value="Nueva Cotización desde Sitio Web">
+
+                    <div class="form-group">
+                        <label>Nombre Completo</label>
+                        <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono" required placeholder="123 456 7890">
+                    </div>
+
+                    <div class="form-group custom-date-wrapper">
+                        <label>Fecha Tentativa</label>
+                        <div class="date-selector-trigger" id="dateTrigger">
+                            <span id="dateText">Seleccionar fecha...</span>
+                            <i class="fa-regular fa-calendar"></i>
+                        </div>
+
+                        <input type="hidden" id="fechaReal" name="fecha">
+
+                        <div class="calendar-popup" id="calendarPopup">
+                            <div class="calendar-header">
+                                <button type="button" id="prevMonth"><i class="fa-solid fa-chevron-left"></i></button>
+                                <div class="month-year-controls">
+                                    <span id="monthYearDisplay">Mes Año</span>
+                                    <select id="yearSelect" aria-label="Seleccionar año"></select>
+                                </div>
+                                <button type="button" id="nextMonth"><i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                            <div class="calendar-days-header">
+                                <span>Do</span><span>Lu</span><span>Ma</span><span>Mi</span><span>Ju</span><span>Vi</span><span>Sa</span>
+                            </div>
+                            <div class="calendar-grid" id="calendarGrid"></div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold full-width">Solicitar Cotización</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Invora Templates.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/521234567890?text=Hola,%20quisiera%20información." class="btn-whatsapp-float" target="_blank" aria-label="Chat en WhatsApp">
+        <img src="assets/icons/WhatsApp.svg" alt="WhatsApp" width="32" height="32" decoding="async">
+    </a>
+
+    <div id="demo-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon-wrapper">
+                <i class="fa-solid fa-circle-info" style="font-size: 3rem; color: var(--primary);"></i>
+            </div>
+            <h3>Sitio de Demostración</h3>
+            <p>Esta página es una plantilla de ejemplo.</p>
+            <p class="modal-note">Las funciones de contacto y mensajería están simuladas en esta vista previa.</p>
+            <button id="close-modal-btn" class="btn btn-primary" style="margin-top: 2rem; width: 100%;">Entendido</button>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="lightbox-modal">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightboxImage" alt="Vista ampliada">
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

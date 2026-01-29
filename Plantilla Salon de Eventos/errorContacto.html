@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error en el envío | Invora</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+
+    <section class="status-section">
+        <div class="status-content">
+            <div class="status-icon error">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h1 class="status-title">Algo salió mal</h1>
+            <p class="status-text">
+                Lo sentimos, no pudimos procesar tu solicitud en este momento debido a un problema técnico. Por favor, intenta de nuevo o contáctanos directamente.
+            </p>
+            
+            <div class="btn-group">
+                <a href="index.html" class="btn btn-gold">Volver al Inicio</a>
+                
+                <a href="https://wa.me/521234567890" class="btn btn-primary" target="_blank">
+                    <i class="fa-brands fa-whatsapp"></i> Intentar por WhatsApp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <div id="demo-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-icon-wrapper">
+                <i class="fa-solid fa-circle-info" style="font-size: 3rem; color: var(--primary);"></i>
+            </div>
+            <h3>Sitio de Demostración</h3>
+            <p>Esta página es una plantilla de ejemplo.</p>
+            <p class="modal-note">Las funciones de contacto y mensajería están simuladas en esta vista previa.</p>
+            <button id="close-modal-btn" class="btn btn-primary" style="margin-top: 2rem; width: 100%;">Entendido</button>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

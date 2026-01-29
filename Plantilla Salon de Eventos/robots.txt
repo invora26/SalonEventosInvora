@@ -1,0 +1,11 @@
+User-agent: *
+# Permitir acceso a todo el sitio por defecto
+Allow: /
+
+# (Opcional) Recomendación SEO: Evitar que indexen estas páginas de sistema
+Disallow: /graciasContacto.html
+Disallow: /errorContacto.html
+Disallow: /404.html
+
+# Ubicación del mapa del sitio
+Sitemap: https://www.tudominio.com/sitemap.xml
